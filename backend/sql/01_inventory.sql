@@ -1,0 +1,21 @@
+-- 01_inventory.sql — Visão geral do servidor
+SELECT
+    version()                                               AS pg_version,
+    pg_postmaster_start_time()                              AS started_at,
+    now() - pg_postmaster_start_time()                      AS uptime,
+    current_database()                                      AS current_db,
+    current_user                                            AS current_user,
+    inet_server_addr()                                      AS server_addr,
+    inet_server_port()                                      AS server_port,
+    pg_size_pretty(pg_database_size(current_database()))    AS current_db_size,
+    pg_database_size(current_database())                    AS current_db_size_bytes,
+    (SELECT count(*) FROM pg_database WHERE datallowconn)   AS total_databases,
+    (SELECT count(*) FROM pg_stat_activity)                 AS active_connections,
+    (SELECT setting::int FROM pg_settings WHERE name = 'max_connections') AS max_connections,
+    (SELECT count(*) FROM pg_stat_activity WHERE state = 'active') AS active_queries,
+    (SELECT count(*) FROM pg_stat_activity WHERE wait_event_type IS NOT NULL) AS waiting_queries,
+    (SELECT setting FROM pg_settings WHERE name = 'server_version') AS server_version,
+    (SELECT setting FROM pg_settings WHERE name = 'data_directory') AS data_directory,
+    (SELECT setting FROM pg_settings WHERE name = 'log_directory') AS log_directory,
+    (SELECT setting FROM pg_settings WHERE name = 'archive_mode') AS archive_mode,
+    (SELECT setting FROM pg_settings WHERE name = 'wal_level') AS wal_level;
