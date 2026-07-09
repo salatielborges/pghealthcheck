@@ -1,0 +1,21 @@
+# Secrets — nunca commitar
+.env
+
+# Dados gerados em runtime
+data/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+*.egg-info/
+
+# Node
+frontend/node_modules/
+frontend/dist/
+
+# OS
+.DS_Store
+Thumbs.db

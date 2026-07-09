@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Copie para config.sh e preencha os valores reais
+
+# ── Conexão ──────────────────────────────────────────────────────────────────
+export PGHOST="localhost"
+export PGPORT="5432"
+export PGDATABASE="postgres"
+export PGUSER="postgres"
+export PGPASSWORD=""          # ou deixe vazio e use ~/.pgpass
+
+# ── Thresholds ───────────────────────────────────────────────────────────────
+PGSTATINDEX_MIN_SIZE_MB=512   # Analisar índices maiores que X MB com pgstatindex
+PGSTATTUPLE_TOP_N=50          # Analisar top N tabelas com pgstattuple
+BLOAT_THRESHOLD_PCT=30        # Alertar índices com > X% de bloat
+DEAD_TUPLE_THRESHOLD=10000    # Tabelas com > X dead tuples vão para vacuum.sql
+UNUSED_INDEX_MIN_SIZE_MB=10   # Ignorar índices não usados menores que X MB
+SEQ_SCAN_MIN=1000             # Seq_scans mínimos para sugerir índice
+TOP_N=50                      # Tamanho dos rankings
+
+# ── Saída ─────────────────────────────────────────────────────────────────────
+OUTPUT_DIR="output"

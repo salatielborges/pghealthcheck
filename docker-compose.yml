@@ -1,0 +1,34 @@
+version: "3.9"
+
+services:
+  backend:
+    build: ./backend
+    container_name: pg-healthcheck-backend
+    restart: unless-stopped
+    # Sem port binding — backend só acessível internamente via nginx
+    environment:
+      - SECRET_KEY=${SECRET_KEY:-change-me-in-production}
+      - ADMIN_USER=${ADMIN_USER:-admin}
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD:-change-me}
+      - JWT_EXPIRE_HOURS=${JWT_EXPIRE_HOURS:-8}
+      - DATA_DIR=/app/data
+      - ALLOWED_ORIGIN=${ALLOWED_ORIGIN:-http://localhost:3000}
+    volumes:
+      - ./data:/app/data
+    networks:
+      - pg-healthcheck
+
+  frontend:
+    build: ./frontend
+    container_name: pg-healthcheck-frontend
+    restart: unless-stopped
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    networks:
+      - pg-healthcheck
+
+networks:
+  pg-healthcheck:
+    driver: bridge

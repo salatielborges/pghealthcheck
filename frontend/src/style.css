@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply bg-slate-900 text-slate-200;
+}
+
+.btn {
+  @apply px-4 py-2 rounded-lg font-semibold text-sm transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed;
+}
+.btn-primary {
+  @apply bg-blue-600 hover:bg-blue-500 text-white;
+}
+.btn-danger {
+  @apply bg-red-700 hover:bg-red-600 text-white;
+}
+.btn-ghost {
+  @apply bg-slate-700 hover:bg-slate-600 text-slate-200;
+}
+
+.input {
+  @apply bg-slate-800 border border-slate-600 rounded-lg px-3 py-2 text-sm text-slate-200
+         focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent
+         placeholder:text-slate-500 w-full;
+}
+
+.label {
+  @apply block text-xs text-slate-400 uppercase tracking-wider mb-1;
+}
+
+.card {
+  @apply bg-slate-800 rounded-xl border border-slate-700 p-5;
+}
+
+.badge {
+  @apply inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold;
+}
+.badge-red    { @apply bg-red-900/60 text-red-300; }
+.badge-yellow { @apply bg-yellow-900/60 text-yellow-300; }
+.badge-green  { @apply bg-emerald-900/60 text-emerald-300; }
+.badge-blue   { @apply bg-blue-900/60 text-blue-300; }
+.badge-gray   { @apply bg-slate-700 text-slate-300; }
+
+@media print {
+  /* Oculta tudo que não é conteúdo do relatório */
+  nav,
+  .print-hide,
+  [class*="btn"],
+  .flex.gap-1.mb-4 /* abas */
+  { display: none !important; }
+
+  /* Fundo branco, texto escuro */
+  body, .min-h-screen {
+    background: #fff !important;
+    color: #111 !important;
+  }
+
+  /* Cards e elementos com fundo escuro viram brancos */
+  .card, .bg-slate-800, .bg-slate-900, .bg-slate-700 {
+    background: #fff !important;
+    border-color: #ddd !important;
+  }
+
+  /* Textos claros ficam escuros */
+  .text-slate-400, .text-slate-500, .text-slate-200, .text-slate-300, .text-white {
+    color: #333 !important;
+  }
+
+  /* Badges — mantém cor de fundo, ajusta contraste */
+  .badge-red    { background: #fee2e2 !important; color: #b91c1c !important; }
+  .badge-yellow { background: #fef9c3 !important; color: #92400e !important; }
+  .badge-green  { background: #d1fae5 !important; color: #065f46 !important; }
+  .badge-blue   { background: #dbeafe !important; color: #1e40af !important; }
+  .badge-gray   { background: #f1f5f9 !important; color: #334155 !important; }
+
+  /* Diagnóstico de saúde — borda visível */
+  .border-red-700    { border-color: #dc2626 !important; }
+  .border-yellow-700 { border-color: #d97706 !important; }
+  .border-emerald-700 { border-color: #059669 !important; }
+  .bg-red-950\/40, .bg-yellow-950\/30, .bg-emerald-950\/30 {
+    background: #fff !important;
+  }
+
+  /* Gráficos (canvas) — tenta manter; se quebrar, oculta */
+  canvas { max-width: 100%; }
+
+  /* Evita corte de tabelas entre páginas */
+  table, .card { page-break-inside: avoid; }
+
+  /* Mostra todas as abas de uma vez no print */
+  [v-if] { display: block !important; }
+
+  @page {
+    margin: 1.5cm;
+    size: A4 portrait;
+  }
+}
