@@ -25,8 +25,8 @@ Todos os scripts de coleta são **somente leitura** — nenhum DDL ou DML é exe
 
 ```bash
 # 1. Clonar
-git clone https://github.com/salatielborges/pgaudit.git
-cd pgaudit
+git clone https://github.com/salatielborges/pghealthcheck.git
+cd pghealthcheck
 
 # 2. Configurar
 cp .env.example .env
@@ -225,6 +225,42 @@ npm run dev
 │       └── components/  SummaryCard, DataTable, ChartBar, ChartDonut
 ├── data/                SQLite + relatórios gerados (criado em runtime, no .gitignore)
 └── docker-compose.yml
+```
+
+---
+
+## Pipeline de versionamento
+
+O projeto usa duas pipelines GitHub Actions:
+
+### CI (`ci.yml`) — roda em PRs para `main` e pushes em `dev`
+
+| Job | O que faz |
+|-----|-----------|
+| **Semgrep SAST** | Análise estática de segurança (Python, FastAPI, JS, secrets, OWASP Top 10) |
+| **Frontend Build** | Instala dependências e executa `npm run build` |
+| **Backend Lint** | Executa `ruff check` no código Python |
+
+PRs só podem ser mergeados em `main` após todos os jobs passarem.
+
+### Release (`release.yml`) — roda em pushes para `main`
+
+Ao fazer merge de um PR (ou push direto) em `main`, a pipeline:
+
+1. Lê a versão atual do arquivo `VERSION` (formato `MAJOR.MINOR.PATCH`)
+2. Incrementa o **patch** automaticamente
+3. Escreve a nova versão em `VERSION` e faz commit com a mensagem `chore: bump version to vX.Y.Z`
+4. Cria uma **tag Git** `vX.Y.Z` no repositório
+
+> Commits com a mensagem `chore: bump version` são ignorados pela pipeline para evitar loop infinito.
+
+### Fluxo recomendado
+
+```
+dev  ──(push)──▶  CI (lint + build + SAST)
+                         │ aprovado
+                         ▼
+main ──(merge)──▶  Release (bump patch + tag)
 ```
 
 ---
