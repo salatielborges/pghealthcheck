@@ -6,7 +6,6 @@ import csv
 import json
 import io
 from datetime import datetime
-from typing import Any
 
 from app.config import settings
 

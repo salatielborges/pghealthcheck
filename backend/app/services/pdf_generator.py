@@ -155,7 +155,6 @@ class AuditPDF(FPDF):
             col = i % cols
             row = i // cols
             x = x0 + col * card_w
-            y = self.get_y() + row * (card_h + 2) if col == 0 else self.get_y()
             if col == 0 and i > 0:
                 self.ln(card_h + 2)
 
@@ -175,8 +174,6 @@ class AuditPDF(FPDF):
             self.set_text_color(*color)
             self.cell(card_w - 3, 6, str(value))
 
-        remaining = len(cards) % cols
-        rows_used = (len(cards) - 1) // cols + 1
         self.set_xy(MARGIN, self.get_y() + card_h + 2)
 
     def table(self, columns, rows, col_widths=None, max_rows=None):
@@ -203,7 +200,6 @@ class AuditPDF(FPDF):
         self.set_draw_color(*C_BORDER)
         self.set_font("Helvetica", "B", 7)
         self.set_text_color(*C_H_TEXT)
-        x0 = MARGIN
         y0 = self.get_y()
         for col, w in zip(columns, widths):
             self.set_xy(self.get_x(), y0)
@@ -259,8 +255,6 @@ def generate_pdf(data: dict) -> bytes:
     summary    = data.get("summary") or {}
     phase1     = data.get("phase1") or {}
     phase2     = data.get("phase2") or []
-    phase3     = data.get("phase3") or []
-
     title = f"{database} @ {host}"
     pdf = AuditPDF(title=title)
     pdf.alias_nb_pages()

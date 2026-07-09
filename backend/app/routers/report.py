@@ -82,7 +82,7 @@ async def get_summary(audit_id: str):
 async def get_health(audit_id: str):
     """Retorna só o nível de saúde (healthy/warning/critical) e contagem de issues.
     Usado pelo dashboard sem carregar o report.json inteiro."""
-    row = await _require_completed(audit_id)
+    await _require_completed(audit_id)
     path = _report_path(audit_id, "json")
     if not os.path.exists(path):
         return {"level": "unknown", "issues": 0}

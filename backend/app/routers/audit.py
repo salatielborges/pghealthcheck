@@ -119,7 +119,7 @@ async def preflight(body: AuditRunRequest):
 
     # 3. Acesso ao pg_catalog
     try:
-        count = await conn.fetchval("SELECT count(*) FROM pg_class LIMIT 1")
+        await conn.fetchval("SELECT count(*) FROM pg_class LIMIT 1")
         checks.append({"id": "catalog", "label": "Acesso ao pg_catalog", "ok": True, "detail": None})
     except Exception as e:
         checks.append({"id": "catalog", "label": "Acesso ao pg_catalog", "ok": False, "detail": str(e)})
@@ -149,7 +149,7 @@ async def preflight(body: AuditRunRequest):
     try:
         await conn.fetchval("SELECT count(*) FROM pg_stat_archiver")
         checks.append({"id": "pg_stat_archiver", "label": "Acesso ao pg_stat_archiver", "ok": True, "detail": None})
-    except Exception as e:
+    except Exception:
         checks.append({"id": "pg_stat_archiver", "label": "Acesso ao pg_stat_archiver", "ok": False,
                         "detail": "Script de archive WAL será limitado"})
 

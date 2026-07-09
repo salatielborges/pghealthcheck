@@ -82,7 +82,7 @@ async def run_phase1(conn: asyncpg.Connection, thresholds: dict,
         try:
             # Remove linhas de comentário de cada statement antes de avaliar
             def _strip_comments(s):
-                lines = [l for l in s.splitlines() if not l.strip().startswith("--")]
+                lines = [line for line in s.splitlines() if not line.strip().startswith("--")]
                 return "\n".join(lines).strip()
 
             statements = [_strip_comments(s) for s in sql.split(";")]

@@ -1,5 +1,4 @@
 import asyncpg
-from typing import Optional
 
 
 async def get_connection(host: str, port: int, database: str,
