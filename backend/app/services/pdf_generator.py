@@ -153,7 +153,6 @@ class AuditPDF(FPDF):
         x0 = MARGIN
         for i, (label, value, color) in enumerate(cards):
             col = i % cols
-            row = i // cols
             x = x0 + col * card_w
             if col == 0 and i > 0:
                 self.ln(card_h + 2)
